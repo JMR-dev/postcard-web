@@ -3,13 +3,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: postcard-web
+    container_name: ${POSTCARD_WEB_CONTAINER_NAME:-postcard-web}
     ports:
-      - "3000:3000"
+      - "${POSTCARD_WEB_HOST_PORT:-3000}:3000"
     environment:
-      - NODE_ENV=production
-      - PORT=3000
-      - HOSTNAME=0.0.0.0
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
     restart: unless-stopped
     # Optional: Podman specific security options
     # security_opt:

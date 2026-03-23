@@ -5,7 +5,14 @@ import { redirect } from "next/navigation";
 
 const API_URL = process.env.API_URL || "http://localhost:8080";
 
-export async function login(prevState: any, formData: FormData) {
+type AuthActionState = {
+  error?: string;
+} | null;
+
+const isSecureCookie = process.env.NODE_ENV !== "development";
+
+export async function login(prevState: AuthActionState, formData: FormData) {
+  void prevState;
   const username = formData.get("username") as string;
   const password = formData.get("password") as string;
 
@@ -28,7 +35,7 @@ export async function login(prevState: any, formData: FormData) {
         const cookieStore = await cookies();
         cookieStore.set("auth_token", mockJwt, {
           httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
+          secure: isSecureCookie,
           sameSite: "lax",
           path: "/",
           maxAge: 60 * 60 * 24 * 7, // 1 week
@@ -47,14 +54,14 @@ export async function login(prevState: any, formData: FormData) {
       const cookieStore = await cookies();
       cookieStore.set("auth_token", token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: isSecureCookie,
         sameSite: "lax",
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // 1 week
       });
     }
 
-  } catch (error) {
+  } catch {
     // Mock fallback if connection fails completely (e.g. backend down)
     if (process.env.NODE_ENV === "development") {
       console.warn("Mocking login because backend connection failed.");
@@ -62,7 +69,7 @@ export async function login(prevState: any, formData: FormData) {
       const cookieStore = await cookies();
       cookieStore.set("auth_token", mockJwt, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: isSecureCookie,
         sameSite: "lax",
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // 1 week
@@ -75,7 +82,8 @@ export async function login(prevState: any, formData: FormData) {
   redirect("/c");
 }
 
-export async function register(prevState: any, formData: FormData) {
+export async function register(prevState: AuthActionState, formData: FormData) {
+  void prevState;
   const username = formData.get("username") as string;
   const password = formData.get("password") as string;
   const displayName = formData.get("displayName") as string;
@@ -99,7 +107,7 @@ export async function register(prevState: any, formData: FormData) {
         const cookieStore = await cookies();
         cookieStore.set("auth_token", mockJwt, {
           httpOnly: true,
-          secure: process.env.NODE_ENV === "production",
+          secure: isSecureCookie,
           sameSite: "lax",
           path: "/",
           maxAge: 60 * 60 * 24 * 7, // 1 week
@@ -118,14 +126,14 @@ export async function register(prevState: any, formData: FormData) {
       const cookieStore = await cookies();
       cookieStore.set("auth_token", token, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: isSecureCookie,
         sameSite: "lax",
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // 1 week
       });
     }
 
-  } catch (error) {
+  } catch {
      // Mock fallback
      if (process.env.NODE_ENV === "development") {
       console.warn("Mocking register because backend connection failed.");
@@ -133,7 +141,7 @@ export async function register(prevState: any, formData: FormData) {
       const cookieStore = await cookies();
       cookieStore.set("auth_token", mockJwt, {
         httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
+        secure: isSecureCookie,
         sameSite: "lax",
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // 1 week
