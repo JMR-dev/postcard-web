@@ -69,7 +69,7 @@ export default function RegisterPage() {
         </form>
         <div className="text-center text-sm">
           <span className="text-gray-500">Already have an account? </span>
-          <Link href="/login" className="font-semibold text-blue-600 hover:text-blue-500">
+          <Link href="/" className="font-semibold text-blue-600 hover:text-blue-500">
             Sign in
           </Link>
         </div>

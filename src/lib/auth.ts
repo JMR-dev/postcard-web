@@ -33,7 +33,7 @@ export async function login(prevState: any, formData: FormData) {
           path: "/",
           maxAge: 60 * 60 * 24 * 7, // 1 week
         });
-        redirect("/");
+        redirect("/c");
       }
       
       const errorData = await res.json().catch(() => ({}));
@@ -67,12 +67,12 @@ export async function login(prevState: any, formData: FormData) {
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // 1 week
       });
-      redirect("/");
+      redirect("/c");
     }
     return { error: "Network error occurred." };
   }
 
-  redirect("/");
+  redirect("/c");
 }
 
 export async function register(prevState: any, formData: FormData) {
@@ -104,7 +104,7 @@ export async function register(prevState: any, formData: FormData) {
           path: "/",
           maxAge: 60 * 60 * 24 * 7, // 1 week
         });
-        redirect("/");
+        redirect("/c");
       }
       
       const errorData = await res.json().catch(() => ({}));
@@ -138,16 +138,16 @@ export async function register(prevState: any, formData: FormData) {
         path: "/",
         maxAge: 60 * 60 * 24 * 7, // 1 week
       });
-      redirect("/");
+      redirect("/c");
     }
     return { error: "Network error occurred." };
   }
 
-  redirect("/");
+  redirect("/c");
 }
 
 export async function logout() {
   const cookieStore = await cookies();
   cookieStore.delete("auth_token");
-  redirect("/login");
+  redirect("/");
 }

@@ -5,16 +5,16 @@ export function middleware(request: NextRequest) {
   const authToken = request.cookies.get('auth_token')
   const { pathname } = request.nextUrl
 
-  const isAuthRoute = pathname === '/login' || pathname === '/register'
+  const isAuthRoute = pathname === '/' || pathname === '/register'
 
-  // Redirect unauthenticated users to /login
+  // Redirect unauthenticated users to /
   if (!authToken && !isAuthRoute) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    return NextResponse.redirect(new URL('/', request.url))
   }
 
   // Redirect authenticated users away from auth routes
   if (authToken && isAuthRoute) {
-    return NextResponse.redirect(new URL('/', request.url))
+    return NextResponse.redirect(new URL('/c', request.url))
   }
 
   return NextResponse.next()
